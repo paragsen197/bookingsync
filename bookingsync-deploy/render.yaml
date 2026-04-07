@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: bookingsync-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: POLL_INTERVAL_MINUTES
+        value: 10
+      - key: AIRBNB_ICAL_URL_P1
+        sync: false
+      - key: AIRBNB_ICAL_URL_P2
+        sync: false
+      - key: NOTIFY_EMAIL
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
